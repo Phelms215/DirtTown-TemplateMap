@@ -2,7 +2,7 @@
 # Checks the map, draws preview.png and packs build/TemplateMap-<version>.zip, with the same thing unpacked beside it. Needs python3 with numpy.
 set -e; cd "$(dirname "$0")"
 python3 check.py --picture preview.png
-rm -rf build; mkdir -p build/template_map; cp -r mod/* LICENSE build/template_map/
+rm -rf build; mkdir -p build/template_map; cp -r mod/* build/template_map/; cp LICENSE build/template_map/template_map_license.txt      # the loader names two mods that bring a file of the same name
 python3 - <<'P'
 import os, tomllib, zipfile
 out = 'build/TemplateMap-%s.zip' % tomllib.load(open('mod/mod.toml', 'rb'))['version']
