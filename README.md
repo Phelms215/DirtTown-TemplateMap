@@ -70,13 +70,9 @@ The rows in `recipe`:
 - **One spot holds four layers at most.** The dirt at the bottom counts as one.
 - **A material from a mod**, such as `wet_concrete`: take one out of `materials` that you do not need, with its `paint` row, and put the new name in. From then on the map only loads for people who have that mod. Say so where you share it.
 
-## Not sure yet
-The file was written from the game's own maps and texts, and checked without the game. Only the game can tell:
-- how round it makes the hill: the steep side comes out between 37 and 45 degrees
-- whether the steps of the pit stay up, and whether the pond keeps its water
-- whether hard materials are as solid in a painted strip as elsewhere, and whether snow and ice stay in summer
-- which way you look at the start (it should be toward the station and the road), and how signs of two lines look
-- how firm the two heaps are
+## Not tried yet
+The map loads in the game, keeps its ground after a save, and its materials, hill, pit, pond, signs and machines are where they belong. Nobody has yet
+worked on all of it: how hard each material digs, and whether snow and ice stay in summer.
 
 ## Check your map
 ```
