@@ -1,0 +1,5 @@
+name = "Template Map"
+version = "0.1.0"
+author = "Phelms215"
+description = "A small map with every material the game has room for, plots to build on and the usual machines. For trying mods, and to copy as a start for a map of your own."
+loader = "4.0"

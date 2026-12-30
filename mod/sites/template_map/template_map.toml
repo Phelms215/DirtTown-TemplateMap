@@ -1,0 +1,376 @@
+name = "Template Map"
+# A small map to try mods on, and to copy as a start for your own. 256 x 192 m, only things from the game itself.
+#
+# How to read it:
+#   - x and z are metres on the map, y is height. The flat ground lies at 12 m. Bedrock is at 0.
+#   - The game works through the rows of `recipe` from top to bottom. A later row changes what an earlier one made.
+#   - One row is one line. Put a # in front of a line to leave it out.
+#   - Machines: yaw_deg = 0 faces up in z, 90 up in x, 180 down in z, 270 down in x. You, the avatar, look down in z at 0.
+#   - A line "# place: ..." says where something is. The game does not read it, check.py does. Change both together.
+#
+# From z = 0 up to z = 192:
+#   z   6..46    layers, pond, trees, hill
+#   z  60..80    the row of materials
+#   z  92..100   the road, from x = 8 to x = 248
+#   z 106..114   the pole line
+#   z 118..148   plots: three houses, a workshop, a slab, a trench
+#   z 132..186   the yard with the station, the machines and where you start; free ground beside it
+
+recipe = [
+  # ---- The size of the map: from x, from z, to x, to z. Every number has to be a multiple of 8.
+  { tool = "site_rect", rect = [0, 0, 256, 192] },
+
+  # ---- What the whole map is made of, from the bottom up. Keep it the same as `layers` under [site] below.
+  # Two layers would be: materials = ["dirt", "topsoil"], thicknesses = [11.6, 0.4], densities = [1.0, 1.0], moistures = [0, 0]
+  { tool = "site_set", kind = "layers", materials = ["dirt"], thicknesses = [12], densities = [1.0], moistures = [0] },
+  { tool = "site_set", kind = "weather", season = "summer", wetness = 0 },
+
+  # ---- The hill. The ground hangs on a net of points, one every 5 m (`spacing` under [field]). A row lifts the points in `at`
+  # by [x, y, z] in `by`, in the same order. In between the game rounds it off. Each row here is one line of points across the hill.
+  # place: gentle slope, x 145..190, z 5..20
+  # place: hill top, x 195..200, z 5..20
+  # place: steep side, x 205..210, z 5..20
+  # Up 1 in 10 from x = 140 to x = 190, level to x = 205, then down 5 m within 5 m. The long side falls 1 in 4 to z = 45.
+  { tool = "field_move", at = [[145, 0], [145, 5], [145, 10], [145, 15], [145, 20], [145, 25], [145, 30], [145, 35], [145, 40]], by = [[0, 0.5, 0], [0, 0.5, 0], [0, 0.5, 0], [0, 0.5, 0], [0, 0.5, 0], [0, 0.5, 0], [0, 0.375, 0], [0, 0.25, 0], [0, 0.125, 0]], group = "Hill" },
+  { tool = "field_move", at = [[150, 0], [150, 5], [150, 10], [150, 15], [150, 20], [150, 25], [150, 30], [150, 35], [150, 40]], by = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 0.75, 0], [0, 0.5, 0], [0, 0.25, 0]], group = "Hill" },
+  { tool = "field_move", at = [[155, 0], [155, 5], [155, 10], [155, 15], [155, 20], [155, 25], [155, 30], [155, 35], [155, 40]], by = [[0, 1.5, 0], [0, 1.5, 0], [0, 1.5, 0], [0, 1.5, 0], [0, 1.5, 0], [0, 1.5, 0], [0, 1.125, 0], [0, 0.75, 0], [0, 0.375, 0]], group = "Hill" },
+  { tool = "field_move", at = [[160, 0], [160, 5], [160, 10], [160, 15], [160, 20], [160, 25], [160, 30], [160, 35], [160, 40]], by = [[0, 2, 0], [0, 2, 0], [0, 2, 0], [0, 2, 0], [0, 2, 0], [0, 2, 0], [0, 1.5, 0], [0, 1, 0], [0, 0.5, 0]], group = "Hill" },
+  { tool = "field_move", at = [[165, 0], [165, 5], [165, 10], [165, 15], [165, 20], [165, 25], [165, 30], [165, 35], [165, 40]], by = [[0, 2.5, 0], [0, 2.5, 0], [0, 2.5, 0], [0, 2.5, 0], [0, 2.5, 0], [0, 2.5, 0], [0, 1.875, 0], [0, 1.25, 0], [0, 0.625, 0]], group = "Hill" },
+  { tool = "field_move", at = [[170, 0], [170, 5], [170, 10], [170, 15], [170, 20], [170, 25], [170, 30], [170, 35], [170, 40]], by = [[0, 3, 0], [0, 3, 0], [0, 3, 0], [0, 3, 0], [0, 3, 0], [0, 3, 0], [0, 2.25, 0], [0, 1.5, 0], [0, 0.75, 0]], group = "Hill" },
+  { tool = "field_move", at = [[175, 0], [175, 5], [175, 10], [175, 15], [175, 20], [175, 25], [175, 30], [175, 35], [175, 40]], by = [[0, 3.5, 0], [0, 3.5, 0], [0, 3.5, 0], [0, 3.5, 0], [0, 3.5, 0], [0, 3.5, 0], [0, 2.625, 0], [0, 1.75, 0], [0, 0.875, 0]], group = "Hill" },
+  { tool = "field_move", at = [[180, 0], [180, 5], [180, 10], [180, 15], [180, 20], [180, 25], [180, 30], [180, 35], [180, 40]], by = [[0, 4, 0], [0, 4, 0], [0, 4, 0], [0, 4, 0], [0, 4, 0], [0, 4, 0], [0, 3, 0], [0, 2, 0], [0, 1, 0]], group = "Hill" },
+  { tool = "field_move", at = [[185, 0], [185, 5], [185, 10], [185, 15], [185, 20], [185, 25], [185, 30], [185, 35], [185, 40]], by = [[0, 4.5, 0], [0, 4.5, 0], [0, 4.5, 0], [0, 4.5, 0], [0, 4.5, 0], [0, 4.5, 0], [0, 3.375, 0], [0, 2.25, 0], [0, 1.125, 0]], group = "Hill" },
+  { tool = "field_move", at = [[190, 0], [190, 5], [190, 10], [190, 15], [190, 20], [190, 25], [190, 30], [190, 35], [190, 40]], by = [[0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 3.75, 0], [0, 2.5, 0], [0, 1.25, 0]], group = "Hill" },
+  { tool = "field_move", at = [[195, 0], [195, 5], [195, 10], [195, 15], [195, 20], [195, 25], [195, 30], [195, 35], [195, 40]], by = [[0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 3.75, 0], [0, 2.5, 0], [0, 1.25, 0]], group = "Hill" },
+  { tool = "field_move", at = [[200, 0], [200, 5], [200, 10], [200, 15], [200, 20], [200, 25], [200, 30], [200, 35], [200, 40]], by = [[0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 3.75, 0], [0, 2.5, 0], [0, 1.25, 0]], group = "Hill" },
+  { tool = "field_move", at = [[205, 0], [205, 5], [205, 10], [205, 15], [205, 20], [205, 25], [205, 30], [205, 35], [205, 40]], by = [[0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 5, 0], [0, 3.75, 0], [0, 2.5, 0], [0, 1.25, 0]], group = "Hill" },
+
+  # ---- Layers under each other. `paint` swaps the ground for a material down to `thickness` metres and leaves the height alone. So the
+  # deepest layer comes first and each next one goes less deep. The game keeps four layers in one spot, the dirt below counts as one.
+  # place: layers, x 10..46, z 6..42
+  { tool = "paint", material = "clay", x = 28, z = 24, radius = 18, thickness = 3, hardness = 1, density = 1, points = [[28, 24, 0]], group = "Layers" },
+  { tool = "paint", material = "gravel", x = 28, z = 24, radius = 18, thickness = 2, hardness = 1, density = 1, points = [[28, 24, 0]], group = "Layers" },
+  { tool = "paint", material = "topsoil", x = 28, z = 24, radius = 18, thickness = 1, hardness = 1, density = 1, points = [[28, 24, 0]], group = "Layers" },
+  # The pit in the middle, in three steps. `flatten` brings the ground to `height`. Each step lies just under a seam and shows the next layer:
+  # gravel, then clay, then dirt at the bottom. The outer 6 m are not dug, so you can cut into them yourself.
+  { tool = "flatten", x = 28, z = 24, radius = 12, hardness = 1, height = 10.9, weight = 1, points = [[28, 24, 1]], group = "Layers" },
+  { tool = "flatten", x = 28, z = 24, radius = 8.5, hardness = 1, height = 9.9, weight = 1, points = [[28, 24, 1]], group = "Layers" },
+  { tool = "flatten", x = 28, z = 24, radius = 5, hardness = 1, height = 8.9, weight = 1, points = [[28, 24, 1]], group = "Layers" },
+
+  # ---- Grass, laid before the pond so that the pond cuts through it. Other kinds: hay, heath, scrub, flowers, lawn, ditch.
+  { tool = "vegetation", kinds = ["grass"], x = 72, z = 26, radius = 20, hardness = 1, points = [[72, 26, 0], [80, 26, 0], [88, 26, 0], [96, 26, 0], [104, 26, 0], [112, 26, 0], [119, 26, 0]], group = "Grass" },
+
+  # ---- The pond: a hollow 2.5 m deep, a metre of clay in it, then water up to 11.3 m. Only ground below that height gets wet.
+  # place: pond, x 60..84, z 14..38
+  { tool = "flatten", x = 72, z = 26, radius = 11, hardness = 0.4, height = 9.5, weight = 1, points = [[72, 26, 1]], group = "Pond" },
+  { tool = "paint", material = "clay", x = 72, z = 26, radius = 12, thickness = 1, hardness = 1, density = 1, points = [[72, 26, 0]], group = "Pond" },
+  { tool = "water_level", x = 72, z = 26, radius = 11, height = 11.3, group = "Pond" },
+
+  # ---- Trees: pine, birch and oak. Another seed gives another shape.
+  # place: trees, x 90..134, z 8..44
+  { tool = "tree", x = 95, z = 12, species = "pine", scale = 1.00, seed = 1, group = "Trees" },
+  { tool = "tree", x = 97, z = 25, species = "birch", scale = 1.15, seed = 2, group = "Trees" },
+  { tool = "tree", x = 95, z = 38, species = "oak", scale = 0.95, seed = 3, group = "Trees" },
+  { tool = "tree", x = 106, z = 14, species = "birch", scale = 1.10, seed = 4, group = "Trees" },
+  { tool = "tree", x = 108, z = 27, species = "oak", scale = 0.90, seed = 5, group = "Trees" },
+  { tool = "tree", x = 106, z = 40, species = "pine", scale = 1.05, seed = 6, group = "Trees" },
+  { tool = "tree", x = 117, z = 12, species = "oak", scale = 0.85, seed = 7, group = "Trees" },
+  { tool = "tree", x = 119, z = 25, species = "pine", scale = 1.00, seed = 8, group = "Trees" },
+  { tool = "tree", x = 117, z = 38, species = "birch", scale = 1.15, seed = 9, group = "Trees" },
+  { tool = "tree", x = 128, z = 14, species = "pine", scale = 0.95, seed = 10, group = "Trees" },
+  { tool = "tree", x = 130, z = 27, species = "birch", scale = 1.10, seed = 11, group = "Trees" },
+  { tool = "tree", x = 128, z = 40, species = "oak", scale = 0.90, seed = 12, group = "Trees" },
+
+  # ---- The materials, all 16 a map can have, in one row. Each is a strip 8 m wide, 20 m long and 3 m deep, 4 m apart from the next.
+  # The strip runs along `points`, `radius` to each side. Hard ones do not dig: ice, rock, concrete, asphalt and quartz need a breaker or a blast.
+  # place: materials, x 28..216, z 60..80
+  # sand: digs easily, slides at 34 degrees
+  { tool = "paint", material = "sand", x = 32, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[32, 64, 0], [32, 66, 0], [32, 68, 0], [32, 70, 0], [32, 72, 0], [32, 74, 0], [32, 76, 0]], group = "Materials" },
+  # gravel: what concrete is mixed with, and the base under a road or slab
+  { tool = "paint", material = "gravel", x = 44, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[44, 64, 0], [44, 66, 0], [44, 68, 0], [44, 70, 0], [44, 72, 0], [44, 74, 0], [44, 76, 0]], group = "Materials" },
+  # clay: holds a steep wall, sticks to a bucket, soft when wet
+  { tool = "paint", material = "clay", x = 56, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[56, 64, 0], [56, 66, 0], [56, 68, 0], [56, 70, 0], [56, 72, 0], [56, 74, 0], [56, 76, 0]], group = "Materials" },
+  # dirt: the ground of this map, laid again here so that the row is complete
+  { tool = "paint", material = "dirt", x = 68, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[68, 64, 0], [68, 66, 0], [68, 68, 0], [68, 70, 0], [68, 72, 0], [68, 74, 0], [68, 76, 0]], group = "Materials" },
+  # topsoil: soft, what grass grows on
+  { tool = "paint", material = "topsoil", x = 80, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[80, 64, 0], [80, 66, 0], [80, 68, 0], [80, 70, 0], [80, 72, 0], [80, 74, 0], [80, 76, 0]], group = "Materials" },
+  # duff: forest floor, looks and digs like topsoil, softer when wet
+  { tool = "paint", material = "duff", x = 92, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[92, 64, 0], [92, 66, 0], [92, 68, 0], [92, 70, 0], [92, 72, 0], [92, 74, 0], [92, 76, 0]], group = "Materials" },
+  # moraine: stony ground, harder to dig than dirt
+  { tool = "paint", material = "moraine", x = 104, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[104, 64, 0], [104, 66, 0], [104, 68, 0], [104, 70, 0], [104, 72, 0], [104, 74, 0], [104, 76, 0]], group = "Materials" },
+  # snow: light, 200 kg a cubic metre
+  { tool = "paint", material = "snow", x = 116, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[116, 64, 0], [116, 66, 0], [116, 68, 0], [116, 70, 0], [116, 72, 0], [116, 74, 0], [116, 76, 0]], group = "Materials" },
+  # ice: hard
+  { tool = "paint", material = "ice", x = 128, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[128, 64, 0], [128, 66, 0], [128, 68, 0], [128, 70, 0], [128, 72, 0], [128, 74, 0], [128, 76, 0]], group = "Materials" },
+  # rock: hard, breaks into stones
+  { tool = "paint", material = "rock", x = 140, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[140, 64, 0], [140, 66, 0], [140, 68, 0], [140, 70, 0], [140, 72, 0], [140, 74, 0], [140, 76, 0]], group = "Materials" },
+  # concrete: hard, what poured concrete turns into
+  { tool = "paint", material = "concrete", x = 152, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[152, 64, 0], [152, 66, 0], [152, 68, 0], [152, 70, 0], [152, 72, 0], [152, 74, 0], [152, 76, 0]], group = "Materials" },
+  # asphalt: hard, the top of a paved road
+  { tool = "paint", material = "asphalt", x = 164, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[164, 64, 0], [164, 66, 0], [164, 68, 0], [164, 70, 0], [164, 72, 0], [164, 74, 0], [164, 76, 0]], group = "Materials" },
+  # quartz: hard and dear, breaks into quartz gravel
+  { tool = "paint", material = "quartz", x = 176, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[176, 64, 0], [176, 66, 0], [176, 68, 0], [176, 70, 0], [176, 72, 0], [176, 74, 0], [176, 76, 0]], group = "Materials" },
+  # quartz_gravel: quartz as loose stones
+  { tool = "paint", material = "quartz_gravel", x = 188, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[188, 64, 0], [188, 66, 0], [188, 68, 0], [188, 70, 0], [188, 72, 0], [188, 74, 0], [188, 76, 0]], group = "Materials" },
+  # rusty_ore: ironstone, sells for more than plain ground
+  { tool = "paint", material = "rusty_ore", x = 200, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[200, 64, 0], [200, 66, 0], [200, 68, 0], [200, 70, 0], [200, 72, 0], [200, 74, 0], [200, 76, 0]], group = "Materials" },
+  # blue_ore_2: azurite, the dearest ore
+  { tool = "paint", material = "blue_ore_2", x = 212, z = 64, radius = 4, thickness = 3, hardness = 1, density = 1, points = [[212, 64, 0], [212, 66, 0], [212, 68, 0], [212, 70, 0], [212, 72, 0], [212, 74, 0], [212, 76, 0]], group = "Materials" },
+
+  # ---- The road. layers: "paved" or "dirt". width is the road, margin is the strip each side that blends into the ground.
+  # place: road, x 4..252, z 88..104
+  { tool = "road", id = "edit:0", layers = "paved", grade = false, width = 8, margin = 4, smooth = 20, firm = false, points = [[8, 96], [248, 96]], group = "Road" },
+
+  # ---- Room for the mods. Nothing is laid here: it is level at 12 m and empty. The signs that name the plots are at the end of the file.
+  # The pole line: six poles 40 m apart at x = 28, 68, 108, 148, 188 and 228, z = 110. That is five spans.
+  # plot: pole line, x 20..236, z 106..114
+  # plot: house 1, x 16..36, z 118..142
+  # plot: house 2, x 44..64, z 118..142
+  # plot: house 3, x 72..92, z 118..142
+  # plot: workshop, x 100..130, z 118..148
+  # The slab itself is x 143..153, z 121..131, with 3 m to walk around it.
+  # plot: slab 10 x 10, x 140..156, z 118..134
+  # plot: trench 60 m, x 162..222, z 118..126
+  # plot: free ground, x 10..130, z 154..186
+
+  # Two loose heaps beside the slab. `spread` lays a material on top of the ground.
+  # place: heap of sand, x 139..147, z 138..146
+  # place: heap of gravel, x 149..157, z 138..146
+  { tool = "spread", material = "sand", x = 143, z = 142, radius = 4, hardness = 0.2, thickness = 1.5, points = [[143, 142, 0]], group = "Heaps" },
+  { tool = "spread", material = "gravel", x = 153, z = 142, radius = 4, hardness = 0.2, thickness = 1.5, points = [[153, 142, 0]], group = "Heaps" },
+
+  # ---- The yard: you, the station and the machines.
+  # plot: yard, x 160..250, z 132..186
+  { tool = "spawn", machine = "avatar", x = 204, z = 166, yaw_deg = 0, group = "Crew" },
+  { tool = "attachment", name = "forward_station", x = 204, z = 144, yaw_deg = 90, group = "Station" },
+  # A machine takes two rows: `machine` says there is one, `spawn` puts it down. Buckets and tools have `attachment` in place of `machine`.
+  { tool = "machine", name = "excavator", x = 220, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "excavator", x = 220, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "machine", name = "dozer", x = 232, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "dozer", x = 232, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "machine", name = "large_loader", x = 244, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "large_loader", x = 244, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "machine", name = "hauler", x = 188, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "hauler", x = 188, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "machine", name = "truck", x = 176, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "truck", x = 176, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "machine", name = "compactor", x = 164, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "compactor", x = 164, z = 150, yaw_deg = 180, group = "Machines" },
+  { tool = "attachment", name = "large_bucket", x = 244, z = 138, yaw_deg = 180, group = "Machines" },
+  { tool = "spawn", machine = "large_bucket", x = 244, z = 138, yaw_deg = 180, group = "Machines" },
+]
+
+[site]
+byline = "A small map to try things on, and to copy"
+# cells and cell_size are the size a new map starts with. The site_rect row above sets the real size, so leave these two as they are.
+cells = 512
+cell_size = 0.25
+base = 0.0
+# Every material the map may hold. The game stops at 16. It has one more, rusty_ore_2: the same as rusty_ore under a second name, so it is left out.
+# A material from a mod goes in this list too. Then one of these has to go, and the map only loads with that mod: see the README.
+materials = ["sand", "gravel", "clay", "dirt", "topsoil", "duff", "moraine", "snow", "ice", "rock", "concrete", "asphalt", "quartz", "quartz_gravel", "rusty_ore", "blue_ore_2"]
+layers = [
+  { material = "dirt", thickness = 12, density = 1 },
+]
+
+# The net the ground hangs on: a point every `spacing` metres, all of them at `height` until a field_move row lifts them.
+# Keep `height` the same as the layers together, then bedrock is at 0.
+[field]
+spacing = 5
+height = 12
+
+# Where you stand at the start: the same place as the avatar row.
+[avatar]
+position = [204.0, 166.0]
+yaw = 0
+
+# ---- Signs. text takes capitals, digits, the apostrophe, the full stop, the comma and spaces. \n starts a new line.
+# yaw = 0 reads from higher z, 180 from lower z, 90 from higher x. yield_kn is the push that knocks it over.
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [29, 83]
+yaw = 0
+text = "\nSAND\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [41, 83]
+yaw = 0
+text = "\nGRAVEL\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [53, 83]
+yaw = 0
+text = "\nCLAY\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [65, 83]
+yaw = 0
+text = "\nDIRT\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [77, 83]
+yaw = 0
+text = "\nTOPSOIL\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [89, 83]
+yaw = 0
+text = "\nDUFF\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [101, 83]
+yaw = 0
+text = "\nMORAINE\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [113, 83]
+yaw = 0
+text = "\nSNOW\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [125, 83]
+yaw = 0
+text = "\nICE\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [137, 83]
+yaw = 0
+text = "\nROCK\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [149, 83]
+yaw = 0
+text = "\nCONCRETE\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [161, 83]
+yaw = 0
+text = "\nASPHALT\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [173, 83]
+yaw = 0
+text = "\nQUARTZ\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [185, 83]
+yaw = 0
+text = "\nQUARTZ\nGRAVEL\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [197, 83]
+yaw = 0
+text = "\nRUSTY ORE\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [209, 83]
+yaw = 0
+text = "\nBLUE ORE\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [26, 116]
+yaw = 180
+text = "\nHOUSE 1\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [54, 116]
+yaw = 180
+text = "\nHOUSE 2\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [82, 116]
+yaw = 180
+text = "\nHOUSE 3\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [115, 116]
+yaw = 180
+text = "\nWORKSHOP\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [148, 116]
+yaw = 180
+text = "\nSLAB\n10 X 10\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [192, 116]
+yaw = 180
+text = "\nTRENCH\n60 M\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [18, 110]
+yaw = 180
+text = "\nPOLE LINE\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [28, 46]
+yaw = 0
+text = "\nLAYERS\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [72, 41]
+yaw = 0
+text = "\nPOND\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [150, 48]
+yaw = 0
+text = "\nSLOPE\n1 IN 10\n"
+
+[[prop]]
+name = "sign"
+yield_kn = 1
+center = [214, 20]
+yaw = 90
+text = "\nSTEEP\n"
